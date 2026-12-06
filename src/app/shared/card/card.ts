@@ -7,6 +7,13 @@ import { StatusCard } from '../../features/dashboard/dashboard';
   templateUrl: './card.html',
   styleUrl: './card.scss',
 })
+
 export class Card {
- readonly card = input.required<StatusCard>();
+  readonly card = input.required<StatusCard>();
+
+  selected = output<string>();
+
+  selectCard(): void {
+    this.selected.emit(this.card().id);
+  }
 }

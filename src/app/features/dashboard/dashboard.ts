@@ -16,6 +16,12 @@ export interface StatusCard {
 export class Dashboard {
   protected readonly greeting = signal('Good morning, Commander!');
 
+  StatusCardId = signal<string | null>(null);
+
+  selectCard(cardId: string): void {
+    this.StatusCardId.set(cardId);
+  }
+
   totalMissions: StatusCard = {
     id: 'total-missions',
     title: 'Total Missions',
