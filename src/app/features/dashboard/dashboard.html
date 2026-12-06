@@ -8,4 +8,10 @@
   <app-card [card]="criticalIncidents" (selected)="selectCard($event)"></app-card>
 </section>
 
-<p>Card selected: {{ StatusCardId()}}</p>
+<section class="selection-info">
+  @if (selectedCardId(); as cardId) {
+    <p>Selected card: {{ cardId }}</p>
+  } @else {
+    <p>Select a card to see available actions.</p>
+  }
+</section>
